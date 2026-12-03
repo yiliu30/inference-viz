@@ -18,11 +18,12 @@ The personal Hugo site checks out this repository during deployment and mirrors 
 
 ## Shared GitHub navigation
 
-The Hugo website adds a compact **Back to gallery** / **Star project** bar to each published visualization automatically. Its [build-time injector](https://github.com/yiliu30/yiliu30.github.io/blob/main/scripts/inject_viz_nav.py) runs **after** Hugo builds the site and changes only the generated files under `public/viz/`.
+The Hugo website adds a compact **Back to gallery** / **Download HTML** / **Star project** bar to each published visualization automatically. Its [build-time injector](https://github.com/yiliu30/yiliu30.github.io/blob/main/scripts/inject_viz_nav.py) runs **after** Hugo builds the site and changes only the generated files under `public/viz/`.
 
 - No navigation code is added to the original `viz/*.html` sources in this repository.
 - **Back to gallery** returns to the unchanged [visualization index](https://yiliu30.github.io/viz/). **Star project** links to this repository.
-- New visualizations get the same links on their first successful website deployment.
+- **Download HTML** downloads a byte-for-byte copy of the original visualization from the same source checkout, served at `/viz/downloads/<filename>.html`. The downloaded file contains no injected navigation. External assets or CDN dependencies may still require internet access.
+- New visualizations get the same links and downloads on their first successful website deployment. The gallery index itself does not get an HTML download.
 - The editor (`viz/admin.html`) is excluded, and the injector can safely be rerun.
 
 ## Local Hugo preview
